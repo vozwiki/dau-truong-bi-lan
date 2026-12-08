@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@layer utilities {
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes marquee2 {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(0%);
+    }
+  }
+
+  .animate-marquee {
+    display: inline-flex;
+    animation: marquee 20s linear infinite;
+  }
+
+  .animate-marquee2 {
+    display: inline-flex;
+    animation: marquee2 20s linear infinite;
+  }
+}
+
+html {
+  /* Chặn cuộn ngang bằng clip: clip KHÔNG tạo scroll container nên
+     không phá cuộn dọc (iOS cũ không hỗ trợ thì tự bỏ qua, vô hại). */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #020617;
+  color: #f8fafc;
+  user-select: none;
+  -webkit-user-select: none;
+  /* KHÔNG đặt bất kỳ overflow nào ở body: overflow:hidden từng khóa
+     cuộn panel; overflow-x:hidden cũng phá cuộn dọc trên Safari iPhone
+     (iOS tính overflow-y thành auto rồi khóa body lại — Chrome thì vẫn
+     cuộn bình thường nên test trên máy đệ không bắt được lỗi này).
+     Stage 9:16 tự khóa cuộn bằng wrapper h-screen overflow-hidden. */
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
